@@ -7,8 +7,8 @@ class AuthController {
 
   async register(req, res, next) {
     try {
-      const { name, email, password } = req.body;
-      await AuthService.register(name, email, password);
+      const { username, email, password } = req.body;
+      await AuthService.register(username, email, password);
       res.redirect('/login');
     } catch (error) {
       if (error.code === 'ER_DUP_ENTRY') {
@@ -27,7 +27,7 @@ class AuthController {
         return res.status(401).render('login', { error: 'Email atau password salah.' });
       }
       // Simpan data ringkas. Jangan simpan password atau hash di session
-      req.session.user = { id: user.id, name: user.name, email: user.email, role: user.role };
+      req.session.user = { id: user.id, name: user.username, email: user.email, role: user.role };
       res.redirect('/dashboard');
     } catch (error) { next(error); }
   }

@@ -50,7 +50,7 @@ async function migrate() {
         project_id INT NOT NULL,
         title VARCHAR(255) NOT NULL,
         description TEXT,
-        status ENUM('belum_mulai', 'dalam_proses', 'selesai') DEFAULT 'belum_mulai',
+        status ENUM('todo', 'in_progress', 'done') DEFAULT 'todo',
         deadline DATE NULL,
         assigned_to INT NULL,
         created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

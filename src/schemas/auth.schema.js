@@ -1,7 +1,7 @@
 const Joi = require('joi');
 
 const registerSchema = Joi.object({
-  name: Joi.string().trim().max(100).required(),
+  username: Joi.string().trim().max(100).required(),
   email: Joi.string().email().max(100).required(),
   password: Joi.string().min(6).max(72).required()
 });
