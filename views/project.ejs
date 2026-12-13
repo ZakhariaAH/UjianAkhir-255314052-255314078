@@ -42,6 +42,26 @@
               <div class='border rounded p-2 mb-2 bg-white'>
                 <a href='/tasks/<%= t.id %>'><strong><%= t.title %></strong></a><br>
                 <small class='text-muted mb4'>PIC: <%= t.assignee_name || '-' %> | Deadline: <%= t.deadline_text || '-' %></small>
+                <% if (t.status === 'done') { %>
+                  <div class='mt-2'>
+                    <% if (t.is_confirmed) { %>
+                    <span class='badge bg-success'>Terkonfirmasi</span>
+                    <% } else { %>
+                      <span class='badge bg-warning text-dark'>Belum dikonfirmasi</span>
+                      <form action="/tasks/<%= t.id%>/confirm" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-success">Konfirmasi</button>
+                      </form>
+                      <% } %>
+                    <form action="/tasks/<%= t.id%>/revert" method="POST" class="d-inline">
+                      <input type="hidden" name="status" value="in_progress">
+                      <button type="submit" class="btn btn-sm btn-secondary">Kembalikan ke In Progress</button>
+                    </form>
+                    <form action="/tasks/<%= t.id%>/revert" method="POST" class="d-inline">
+                      <input type="hidden" name="status" value="todo">
+                      <button type="submit" class="btn btn-sm btn-secondary">Kembalikan ke Todo</button>
+                    </form>
+                  </div>
+                <% } %>
               </div>
             <% }) %>
           </div>
