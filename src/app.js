@@ -16,7 +16,7 @@ const AppError = require('./utils/app-error.util');
 
 const { registerSchema, loginSchema } = require('./schemas/auth.schema');
 const { createProjectSchema } = require('./schemas/project.schema');
-const { createTaskSchema, updateTaskStatusSchema } = require('./schemas/task.schema');
+const { createTaskSchema, updateTaskStatusSchema, revertTaskSchema } = require('./schemas/task.schema');
 const { createCommentSchema } = require('./schemas/comment.schema');
 
 const app = express();
@@ -51,7 +51,8 @@ app.post('/projects', isAuthenticated, authorizeRole('pm'), validate(createProje
 app.get('/projects/:id', isAuthenticated, authorizeRole('pm'), ProjectController.renderBoard);
 app.post('/projects/:id/delete', isAuthenticated, authorizeRole('pm'), ProjectController.remove);
 app.post('/projects/:id/tasks', isAuthenticated, authorizeRole('pm'), validate(createTaskSchema), TaskController.create);
-
+app.post('/tasks/:id/confirm', isAuthenticated, authorizeRole('pm'), TaskController.confirm);
+app.post('/tasks/:id/revert', isAuthenticated, authorizeRole('pm'), validate(revertTaskSchema), TaskController.revert);
 // Khusus member
 app.post('/tasks/:id/status', isAuthenticated, authorizeRole('member'), validate(updateTaskStatusSchema), TaskController.updateStatus);
 
