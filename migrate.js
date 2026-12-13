@@ -53,6 +53,7 @@ async function migrate() {
         status ENUM('todo', 'in_progress', 'done') DEFAULT 'todo',
         deadline DATE NULL,
         assigned_to INT NULL,
+        is_confirmed TINYINT(1) NOT NULL DEFAULT 0,
         created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE,
         FOREIGN KEY (assigned_to) REFERENCES users(id) ON DELETE SET NULL
