@@ -54,16 +54,25 @@
           <td><%= t.project_name %></td>
           <td><a href='/tasks/<%= t.id %>'><%= t.title %></a></td>
           <td><%= t.deadline_text || '-' %></td>
-          <td><span class='badge bg-secondary'><%= t.status %></span></td>
           <td>
-            <form action='/tasks/<%= t.id %>/status' method='POST' class='d-flex gap-1'>
-              <select name='status' class='form-select form-select-sm'>
-                <option value='todo' <%= t.status === 'todo' ? 'selected' : '' %>>Todo</option>
-                <option value='in_progress' <%= t.status === 'in_progress' ? 'selected' : '' %>>In Progress</option>
-                <option value='done' <%= t.status === 'done' ? 'selected' : '' %>>Done</option>
-              </select>
-              <button type='submit' class='btn btn-sm btn-success'>Simpan</button>
-            </form>
+            <span class='badge bg-secondary'>
+              <%= t.is_confirmed ? 'Terkonfirmasi' : 'Menunggu Konfirmasi PM' %>
+            </span>
+
+          </td>
+          <td>
+            <%if (t.is_confirmed) { %>
+              <span class='text-muted'>Tidak bisa diubah</span>
+            <% } else { %>
+              <form action='/tasks/<%= t.id %>/status' method='POST' class='d-flex gap-1'>
+                <select name='status' class='form-select form-select-sm'>
+                  <option value='todo' <%= t.status === 'todo' ? 'selected' : '' %>>Todo</option>
+                  <option value='in_progress' <%= t.status === 'in_progress' ? 'selected' : '' %>>In Progress</option>
+                  <option value='done' <%= t.status === 'done' ? 'selected' : '' %>>Done</option>
+                </select>
+                <button type='submit' class='btn btn-sm btn-success'>Simpan</button>
+              </form>
+            <% } %>
           </td>
         </tr>
       <% }) %>
