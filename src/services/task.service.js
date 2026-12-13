@@ -43,6 +43,18 @@ class TaskService {
     const [result] = await pool.execute(sql, [status, id, userId]);
     return result.affectedRows > 0;
   }
+  //konfirmasi task hanya bisa dilakukan jika status task adalah done dan belum dikonfirmasi
+  async confirm(id) {
+    const sql = 'UPDATE tasks SET is_confirmed = 1 WHERE id = ? AND status = "done" AND is_confirmed = 0';
+    const [result] = await pool.execute(sql, [id]);
+    return result.affectedRows > 0;
+  }
+  //revert task hanya bisa dilakukan jika status task adalah done
+  async revert(id, status) {
+    const sql = 'UPDATE tasks SET status = ?, is_confirmed = 0 WHERE id = ? AND status = "done"';
+    const [result] = await pool.execute(sql, [status, id]);
+    return result.affectedRows > 0;
+  }
 }
 
 module.exports = new TaskService();
