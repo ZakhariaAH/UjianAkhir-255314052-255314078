@@ -31,8 +31,28 @@ class TaskController {
     try {
       const { status } = req.body;
       const updated = await TaskService.updateStatusByAssignee(req.params.id, status, req.session.user.id);
-      if (!updated) throw new AppError('Tugas tidak ditemukan atau bukan milik Anda.', 403);
+      if (!updated) throw new AppError('Tugas tidak ditemukan atau bukan milik Anda atau sudah dikonfirmasi oleh PM.', 403);
       res.redirect('/dashboard');
+    } catch (error) { next(error); }
+  }
+
+  async confirm(req, res, next) {
+    try {
+      const task = await TaskService.getById(req.params.id);
+      if (!task) throw new AppError('Tugas tidak ditemukan.', 404);
+      const ok = await TaskService.confirm(task.id);
+      if(!ok) throw new AppError('Tugas tidak dapat dikonfirmasi. Pastikan status tugas adalah "done" dan belum dikonfirmasi.', 400);
+      res.redirect(`/projects/${task.project_id}`);
+    } catch (error) { next(error); }
+  }
+
+  async revert(req, res, next) {
+    try {
+      const task = await TaskService.getById(req.params.id);
+      if (!task) throw new AppError('Tugas tidak ditemukan.', 404);
+      const ok = await TaskService.revert(task.id, req.body.status);
+      if(!ok) throw new AppError('Tugas tidak dapat dikembalikan. Pastikan status tugas adalah "done".', 400);
+      res.redirect(`/projects/${task.project_id}`);
     } catch (error) { next(error); }
   }
 }
