@@ -11,4 +11,7 @@ const updateTaskStatusSchema = Joi.object({
   status: Joi.string().valid('todo', 'in_progress', 'done').required()
 });
 
-module.exports = { createTaskSchema, updateTaskStatusSchema };
+const revertTaskSchema = Joi.object({
+  status: Joi.string().valid('todo', 'in_progress').required(),
+});
+module.exports = { createTaskSchema, updateTaskStatusSchema, revertTaskSchema };
